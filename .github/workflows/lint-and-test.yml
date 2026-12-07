@@ -269,6 +269,8 @@ jobs:
         run: |
           curl https://sh.rustup.rs -sSf | bash -s -- -y --profile minimal && source ~/.cargo/env && rustup toolchain install nightly
           cargo +nightly install cargo-udeps --locked
+      - name: Setup Rust cache
+        uses: Swatinem/rust-cache@v2
       - name: Run cargo udeps
         run: cargo +nightly udeps --all-targets
 
